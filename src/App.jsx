@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./layout/layout";
 import Dashboard from "./pages/Dashboard";

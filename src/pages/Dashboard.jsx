@@ -83,7 +83,7 @@ export default function Dashboard() {
             {upcoming.map((task) => (
               <div key={task.id} className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className={`w-2 h-2 rounded-full flex-shrink-0 ${priorityDot[task.priority] || "bg-gray-400"}`} />
+                  <div className={`w-2 h-2 rounded-full shrink-0 ${priorityDot[task.priority] || "bg-gray-400"}`} />
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-gray-800 truncate">{task.name}</p>
                     <p className="text-xs text-gray-400 font-medium">
@@ -95,7 +95,7 @@ export default function Dashboard() {
                   </div>
                 </div>
                 <span
-                  className={`text-xs px-2 py-0.5 rounded-full font-semibold border flex-shrink-0 ${
+                  className={`text-xs px-2 py-0.5 rounded-full font-semibold border shrink-0 ${
                     priorityBadge[task.priority] || ""
                   }`}
                 >
@@ -112,7 +112,7 @@ export default function Dashboard() {
         <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-100">
           <h2 className="font-bold text-gray-900 text-base mb-4 sm:mb-5">Study Progress</h2>
           <div className="flex items-center justify-center sm:justify-start gap-6 sm:gap-8">
-            <svg width="140" height="140" viewBox="0 0 160 160" className="flex-shrink-0">
+            <svg width="140" height="140" viewBox="0 0 160 160" className="shrink-0">
               <circle cx="80" cy="80" r={radius} fill="none" stroke="#e5e7eb" strokeWidth="14" />
               <circle
                 cx="80" cy="80" r={radius} fill="none"
@@ -139,15 +139,15 @@ export default function Dashboard() {
             </svg>
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-indigo-500 flex-shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-indigo-500 shrink-0" />
                 <span className="text-sm font-semibold text-gray-700">{completed} Completed</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-orange-400 flex-shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-orange-400 shrink-0" />
                 <span className="text-sm font-semibold text-gray-700">{pending} Pending</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-red-400 flex-shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-red-400 shrink-0" />
                 <span className="text-sm font-semibold text-gray-700">0 Overdue</span>
               </div>
             </div>

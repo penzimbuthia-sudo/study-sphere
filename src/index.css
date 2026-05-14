@@ -25,7 +25,6 @@
     background-color: #f5f6fa;
   }
 
-  /* Minimal button reset — preserves Tailwind utility overrides */
   button {
     font-family: inherit;
     cursor: pointer;

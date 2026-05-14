@@ -34,7 +34,6 @@ export default function Notes() {
         }
       />
 
-      {/* Search — title only */}
       <div className="relative mb-6 max-w-sm">
         <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         <input
@@ -46,7 +45,6 @@ export default function Notes() {
         />
       </div>
 
-      {/* Search results — titles only */}
       {search && titleMatches && (
         <div className="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
           <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-3">
@@ -71,7 +69,6 @@ export default function Notes() {
         </div>
       )}
 
-      {/* Notes grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {displayNotes.length === 0 && !search && (
           <div className="col-span-full flex flex-col items-center justify-center py-16 text-center">

@@ -1,6 +1,3 @@
-/**
- * PageHeader — consistent page title + subtitle + optional action button
- */
 export default function PageHeader({ title, subtitle, action }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 sm:mb-7">
@@ -10,7 +7,7 @@ export default function PageHeader({ title, subtitle, action }) {
           <p className="text-sm text-gray-500 mt-0.5 font-normal">{subtitle}</p>
         )}
       </div>
-      {action && <div className="flex-shrink-0">{action}</div>}
+      {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }

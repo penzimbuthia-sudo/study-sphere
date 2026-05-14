@@ -1,9 +1,6 @@
 import { Search } from "lucide-react";
 import Button from "./Button";
 
-/**
- * TaskFilters — search bar + status tabs + priority & sort selects
- */
 export default function TaskFilters({
   search, setSearch,
   filterStatus, setFilterStatus,

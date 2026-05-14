@@ -51,7 +51,7 @@ export default function SessionHistory({ sessions, todaySessions }) {
                       : "—"}
                   </p>
                 </div>
-                <div className="flex items-center gap-3 flex-shrink-0">
+                <div className="flex items-center gap-3 shrink-0">
                   <span className="text-sm font-bold text-gray-600">
                     {s.duration ? `${Math.round(s.duration / 60)} min` : "—"}
                   </span>

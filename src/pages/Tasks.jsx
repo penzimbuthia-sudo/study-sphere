@@ -43,7 +43,6 @@ export default function Tasks() {
         sortBy={sortBy} setSortBy={setSortBy}
       />
 
-      {/* Task list */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">

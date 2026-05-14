@@ -11,7 +11,7 @@ const navItems = [
 export default function Sidebar({ open, onClose }) {
   return (
     <aside
-      className={`w-64 min-h-screen bg-[#1a1d2e] text-white flex flex-col flex-shrink-0
+      className={`w-64 min-h-screen bg-[#1a1d2e] text-white flex flex-col shrink-0
         fixed inset-y-0 left-0 z-30 transition-transform duration-300
         lg:static lg:translate-x-0
         ${open ? "translate-x-0" : "-translate-x-full"}`}

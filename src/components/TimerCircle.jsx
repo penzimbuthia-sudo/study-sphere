@@ -60,11 +60,11 @@ export default function TimerCircle({
       {/* Controls */}
       <div className="flex items-center gap-2 sm:gap-3 w-full justify-center flex-wrap">
         {!running ? (
-          <Button variant="timer" size="lg" onClick={onStart} className="flex-1 max-w-[9rem]">
+          <Button variant="timer" size="lg" onClick={onStart} className="flex-1 max-w-36">
             <Play size={17} fill="white" /> Start
           </Button>
         ) : (
-          <Button variant="secondary" size="lg" onClick={onPause} className="flex-1 max-w-[9rem]">
+          <Button variant="secondary" size="lg" onClick={onPause} className="flex-1 max-w-36">
             <Pause size={17} /> Pause
           </Button>
         )}
@@ -87,7 +87,7 @@ export default function TimerCircle({
 
       {/* Motivational banner */}
       <div className="bg-indigo-50 rounded-xl p-4 flex items-start gap-3 w-full border border-indigo-100">
-        <span className="text-2xl flex-shrink-0">🌱</span>
+        <span className="text-2xl shrink-0">🌱</span>
         <div>
           <p className="text-sm font-bold text-indigo-800">Stay focused, stay consistent,</p>
           <p className="text-sm text-indigo-600 font-medium">and success will follow. You've got this! 💪</p>

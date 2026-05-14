@@ -13,9 +13,7 @@ const priorityDot = {
   low: "bg-emerald-400",
 };
 
-/**
- * TaskRow — a single task list item
- */
+
 export default function TaskRow({ task, onToggle, onEdit, onDelete, isLast }) {
   const p = priorityConfig[task.priority] || priorityConfig.medium;
   const dot = priorityDot[task.priority] || priorityDot.medium;
@@ -31,7 +29,7 @@ export default function TaskRow({ task, onToggle, onEdit, onDelete, isLast }) {
       <button
         onClick={() => onToggle(task)}
         title={isDone ? "Mark pending" : "Mark complete"}
-        className={`w-5 h-5 rounded flex-shrink-0 border-2 flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+        className={`w-5 h-5 rounded shrink-0 border-2 flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
           isDone
             ? "bg-indigo-600 border-indigo-600 shadow-sm"
             : "border-gray-300 hover:border-indigo-400 hover:bg-indigo-50"
@@ -40,10 +38,8 @@ export default function TaskRow({ task, onToggle, onEdit, onDelete, isLast }) {
         {isDone && <Check size={11} className="text-white" strokeWidth={3} />}
       </button>
 
-      {/* Priority dot */}
-      <div className={`w-2 h-2 rounded-full flex-shrink-0 ${dot}`} />
+      <div className={`w-2 h-2 rounded-full shrink-0 ${dot}`} />
 
-      {/* Content */}
       <div className="flex-1 min-w-0">
         <p
           className={`text-sm font-semibold ${
@@ -57,22 +53,19 @@ export default function TaskRow({ task, onToggle, onEdit, onDelete, isLast }) {
             {task.description}
           </p>
         )}
-        {/* Due date — shown inline on mobile */}
         <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5 font-medium sm:hidden">
           <Calendar size={11} />
           {new Date(task.dueDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
         </p>
       </div>
 
-      {/* Priority badge — hidden on xs */}
       <span
-        className={`hidden sm:inline text-xs px-2.5 py-0.5 rounded-full font-semibold border flex-shrink-0 ${p.cls}`}
+        className={`hidden sm:inline text-xs px-2.5 py-0.5 rounded-full font-semibold border shrink-0 ${p.cls}`}
       >
         {p.label}
       </span>
 
-      {/* Due date — hidden on mobile (shown in content above) */}
-      <span className="hidden sm:flex text-xs text-gray-400 flex-shrink-0 items-center gap-1 font-medium">
+      <span className="hidden sm:flex text-xs text-gray-400 shrink-0 items-center gap-1 font-medium">
         <Calendar size={12} />
         {new Date(task.dueDate).toLocaleDateString("en-US", {
           month: "short",
@@ -81,8 +74,7 @@ export default function TaskRow({ task, onToggle, onEdit, onDelete, isLast }) {
         })}
       </span>
 
-      {/* Actions — hover on desktop, always visible on mobile */}
-      <div className="flex items-center gap-1 flex-shrink-0 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+      <div className="flex items-center gap-1 shrink-0 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
         <Button
           variant="icon-edit"
           onClick={() => onEdit(task)}

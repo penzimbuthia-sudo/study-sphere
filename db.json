@@ -7,7 +7,7 @@
       "priority": "high",
       "dueDate": "2026-05-15",
       "status": "pending",
-      "createdAt": "2026-05-10T09:00:00.000Z"
+      "createdAt": "2026-05-10T09:00:00"
     },
     {
       "id": "2",
@@ -16,7 +16,7 @@
       "priority": "medium",
       "dueDate": "2026-05-16",
       "status": "pending",
-      "createdAt": "2026-05-11T10:30:00.000Z"
+      "createdAt": "2026-05-11T10:30:00"
     },
     {
       "id": "3",
@@ -25,7 +25,7 @@
       "priority": "low",
       "dueDate": "2026-05-17",
       "status": "completed",
-      "createdAt": "2026-05-09T14:00:00.000Z"
+      "createdAt": "2026-05-09T14:00:00"
     },
     {
       "name": "Testing",
@@ -33,7 +33,7 @@
       "priority": "high",
       "dueDate": "2026-05-14",
       "status": "pending",
-      "createdAt": "2026-05-13T20:18:52.229Z",
+      "createdAt": "2026-05-13T20:18:52.",
       "id": "Q0u4inz_NX4"
     }
   ],
@@ -42,15 +42,15 @@
       "id": "1",
       "title": "React Hooks",
       "body": "useState, useEffect, useContext, useReducer are important. Practice custom hooks to abstract logic cleanly.",
-      "createdAt": "2026-05-14T08:45:00.000Z",
-      "updatedAt": "2026-05-14T09:10:00.000Z"
+      "createdAt": "2026-05-14T08:45:00",
+      "updatedAt": "2026-05-14T09:10:00"
     },
     {
       "id": "2",
       "title": "Database Normalization",
       "body": "1NF, 2NF, 3NF. Reduce redundancy and improve data integrity. Each table should have a single purpose.",
-      "createdAt": "2026-05-13T13:20:00.000Z",
-      "updatedAt": "2026-05-13T13:20:00.000Z"
+      "createdAt": "2026-05-13T13:20:00",
+      "updatedAt": "2026-05-13T13:20:00"
     },
     {
       "id": "3",
@@ -89,6 +89,5 @@
       "endedAt": "2026-05-13T20:20:49.439Z",
       "id": "wBriO6xc0cw"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
