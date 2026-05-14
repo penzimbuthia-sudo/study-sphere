@@ -17,11 +17,19 @@ export default function Sidebar({ open, onClose }) {
         ${open ? "translate-x-0" : "-translate-x-full"}`}
     >
       {/* Logo */}
-      <div className="flex items-center gap-2 px-6 py-5 border-b border-white/10">
+      <div className="flex items-center gap-2 px-6 py-5 border-b border-white/10 ">
         <div className="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center">
           <Timer size={16} className="text-white" />
         </div>
-        <span className="font-bold text-lg tracking-wide">STUDYSPHERE</span>
+        <div className="px-6 py-5">
+  <h1 className="text-2xl font-black text-indigo-600 tracking-tight">
+    StudySphere
+  </h1>
+  <p className="text-xs text-gray-400 mt-1 font-medium">
+    Student Productivity Hub
+  </p>
+</div>
+       
       </div>
 
       {/* Nav */}
@@ -33,10 +41,10 @@ export default function Sidebar({ open, onClose }) {
             end={to === "/"}
             onClick={onClose}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              `flex items-center gap-3 px-4 py-3 rounded-xl  transition-all duration-200 ${
                 isActive
-                  ? "bg-indigo-600 text-white"
-                  : "text-gray-400 hover:bg-white/5 hover:text-white"
+                  ? "bg-indigo-50 text-indigo-600 font-semibold"
+                  : "text-gray-500 hover:bg-gray-100"
               }`
             }
           >
@@ -45,21 +53,7 @@ export default function Sidebar({ open, onClose }) {
           </NavLink>
         ))}
       </nav>
-
-      {/* Bottom */}
-      <div className="px-4 pb-6 space-y-1">
-        <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-gray-400 hover:bg-white/5 hover:text-white transition-colors">
-          <Settings size={18} />
-          Settings
-        </button>
-        <div className="flex items-center gap-3 px-4 py-3 mt-2 bg-white/5 rounded-lg">
-          <div className="w-8 h-8 rounded-full bg-indigo-400 flex items-center justify-center text-sm font-bold">P</div>
-          <div>
-            <p className="text-sm font-medium">Penzi</p>
-            <p className="text-xs text-gray-400">penzi@example.com</p>
-          </div>
-        </div>
-      </div>
+      
     </aside>
   );
 }

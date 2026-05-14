@@ -16,44 +16,60 @@ export function useTimer() {
   const [startedAt, setStartedAt] = useState(null);
   const [label, setLabel] = useState("Focus Session");
   const [ended, setEnded] = useState(false);
+
   const intervalRef = useRef(null);
 
-  const fetchSessions = () =>
-    fetch(`${API}/sessions`)
-      .then((r) => r.json())
-      .then(setSessions);
+  // Fetch sessions
+  const fetchSessions = async () => {
+    const response = await fetch(`${API}/sessions`);
+    const data = await response.json();
+    setSessions(data);
+  };
 
   useEffect(() => {
     fetchSessions();
   }, []);
 
+  // Timer logic
   useEffect(() => {
     if (running) {
       intervalRef.current = setInterval(() => {
-        setTimeLeft((t) => {
-          if (t <= 1) {
+        setTimeLeft((prev) => {
+          if (prev <= 1) {
             clearInterval(intervalRef.current);
+
             setRunning(false);
             setEnded(true);
+
             return 0;
           }
-          return t - 1;
+
+          return prev - 1;
         });
       }, 1000);
     } else {
       clearInterval(intervalRef.current);
     }
+
     return () => clearInterval(intervalRef.current);
   }, [running]);
 
+  // Start timer
   const handleStart = () => {
-    if (!startedAt) setStartedAt(new Date().toISOString());
+    if (!startedAt) {
+      setStartedAt(new Date().toISOString());
+    }
+
     setRunning(true);
     setEnded(false);
   };
 
-  const handlePause = () => setRunning(false);
+  // Pause timer
+  const handlePause = () => {
+    setRunning(false);
+  };
 
+  // Reset timer
   const handleReset = () => {
     setRunning(false);
     setTimeLeft(POMODORO);
@@ -61,33 +77,49 @@ export function useTimer() {
     setEnded(false);
   };
 
+  // End and save session
   const handleEnd = async () => {
     setRunning(false);
+
     const endedAt = new Date().toISOString();
+
     const duration = POMODORO - timeLeft;
+
     if (duration < 1) return;
+
+    const sessionData = {
+      label,
+      duration,
+      startedAt: startedAt || endedAt,
+      endedAt,
+    };
+
     await fetch(`${API}/sessions`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        label,
-        duration,
-        startedAt: startedAt || endedAt,
-        endedAt,
-      }),
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(sessionData),
     });
+
+    await fetchSessions();
+
+    // Reset
     setTimeLeft(POMODORO);
     setStartedAt(null);
     setEnded(false);
-    fetchSessions();
   };
 
   const circumference = 2 * Math.PI * 100;
-  const progress = ((POMODORO - timeLeft) / POMODORO) * circumference;
+
+  const progress =
+    ((POMODORO - timeLeft) / POMODORO) * circumference;
+
   const todaySessions = sessions.filter(
     (s) =>
       s.startedAt &&
-      new Date(s.startedAt).toDateString() === new Date().toDateString()
+      new Date(s.startedAt).toDateString() ===
+        new Date().toDateString()
   );
 
   return {
@@ -95,7 +127,8 @@ export function useTimer() {
     timeLeft,
     running,
     startedAt,
-    label, setLabel,
+    label,
+    setLabel,
     ended,
     circumference,
     progress,
